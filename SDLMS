@@ -1,0 +1,28 @@
+import random
+
+class Participant:
+    def __init__(self, student_id, name):
+        self.student_id = student_id
+        self.name = name
+        self.score = 0  # cumulative score
+
+    def add_score(self, amount):
+        """Increase participant's score by given amount"""
+        self.score += amount
+
+    def __add__(self, other):
+        """Combine scores (e.g., for team total)"""
+        total = self.score + other.score
+        # new virtual participant representing joint result
+        return Participant("Team", f"{self.name}-{other.name} ({total} pts)")
+
+    def __eq__(self, other):
+        """Check equality by student ID"""
+        return self.student_id == other.student_id
+
+    def __str__(self):
+        return f"{self.name} (ID: {self.student_id}) - Total: {self.score} pts"
+
+    def random_performance(self):
+        """Random score simulation (for testing)"""
+        return random.randint(5, 20)
